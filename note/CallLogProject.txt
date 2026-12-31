@@ -1,0 +1,556 @@
+call-log-management/
+│
+├── public/
+│   └── logo.png
+│
+├── src/
+│   │
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── Sidebar.jsx
+│   │   ├── Footer.jsx
+│   │   ├── ProtectedRoute.jsx
+│   │   └── RoleLayout.jsx
+│   │
+│   ├── pages/
+│   │   │
+│   │   ├── Auth/
+│   │   │   ├── Login.jsx
+│   │   │   └── Register.jsx
+│   │   │
+│   │   ├── Admin/
+│   │   │   ├── AdminDashboard.jsx
+│   │   │   │
+│   │   │   ├── Technicians/
+│   │   │   │   ├── TechnicianList.jsx
+│   │   │   │   └── TechnicianForm.jsx
+│   │   │   │
+│   │   │   ├── Customers/
+│   │   │   │   ├── CustomerList.jsx
+│   │   │   │   └── CustomerForm.jsx
+│   │   │   │
+│   │   │   ├── Calls/
+│   │   │   │   ├── CallList.jsx
+│   │   │   │   ├── CallForm.jsx
+│   │   │   │   └── AssignCall.jsx
+│   │   │   │
+│   │   │   ├── Complaints/
+│   │   │   │   ├── ComplaintList.jsx
+│   │   │   │   └── ComplaintForm.jsx
+│   │   │   │
+│   │   │   ├── Services/
+│   │   │   │   ├── ServiceList.jsx
+│   │   │   │   └── ServiceForm.jsx
+│   │   │   │
+│   │   │   ├── Feedback/
+│   │   │   │   └── FeedbackList.jsx
+│   │   │   │
+│   │   │   └── Reports/
+│   │   │       └── Reports.jsx
+│   │   │
+│   │   ├── Technician/
+│   │   │   ├── TechnicianDashboard.jsx
+│   │   │   ├── AssignedCalls.jsx
+│   │   │   ├── CallDetails.jsx
+│   │   │   └── UpdateCallStatus.jsx
+│   │   │
+│   │   └── Customer/
+│   │       ├── CustomerDashboard.jsx
+│   │       ├── CreateCall.jsx
+│   │       ├── MyCalls.jsx
+│   │       ├── TrackCall.jsx
+│   │       ├── MyComplaints.jsx
+│   │       ├── ComplaintForm.jsx
+│   │       ├── AddFeedback.jsx
+│   │       └── ViewServices.jsx
+│   │
+│   ├── services/
+│   │   ├── authService.js
+│   │   ├── technicianService.js
+│   │   ├── customerService.js
+│   │   ├── callService.js
+│   │   ├── complaintService.js
+│   │   ├── serviceService.js
+│   │   ├── assignmentService.js
+│   │   └── feedbackService.js
+│   │
+│   ├── App.jsx
+│   ├── App.css
+│   ├── main.jsx
+│   └── index.css
+│
+├── package.json
+└── index.html
+
+
+
+1. Admin Functionality
+Module	               Add    View    Edit  Delete
+Manage Technicians	✓	✓	✓	✓
+Manage Customers	✓	✓	✓	✓
+Manage Call Logs	✓	✓	✓	✓
+Manage Complaints	✓	✓	✓	✓
+Manage Services	        ✓	✓	✓	✓
+Manage Assignments	✓	✓	✓	✓
+Manage Feedback      	—	✓	—	—
+View Reports	        —	✓	—	—
+Manage Profile	        —	✓	✓	—
+2. Technician Functionality
+Module	                Add	View	Edit	Delete
+View Assigned Calls	 —	 ✓	 —	—
+View Customer Details	 —	 ✓	 —	—
+Update Call Status	 —	 ✓	 ✓	—
+View Complaints	         —	 ✓	 —	—
+View Services	         —	 ✓	 —      —
+Manage Profile	         —	 ✓	✓	—
+
+3. Customer Functionality
+Module	              Add      View	 Edit	 Delete
+Create Call	       ✓	—	  —        —
+Track Own Calls        —	✓	  —	   —
+Manage Own Complaints  ✓	✓	 ✓	   —
+Give Feedback	        ✓	—	—	   —
+View Own Feedback	—	✓	—	   —
+View Services	        —	✓	—	   —
+Manage Profile	        —	✓	✓	   —
+
+4. Overall Role-wise Access Matrix
+Functionality	    Admin	Technician	Customer
+Login	             ✓	            ✓	          ✓
+Add	             ✓	         Limited	  ✓
+View	             ✓	           ✓	          ✓
+Edit	             ✓	         Limited	  Limited
+Delete	             ✓	         —	         —
+Assign Calls	     ✓	         —	         —
+View All Calls	     ✓	         —	         —
+View Assigned Calls  —	         ✓	         —
+Track Own Calls	     —	         —	         ✓
+View Reports	     ✓	         —	         —
+
+
+
+backend/
+│
+├── config/
+│   └── db.js
+│
+├── models/
+│   ├── Admin.js
+│   ├── Technician.js
+│   ├── Customer.js
+│   ├── CallLog.js
+│   ├── Complaint.js
+│   ├── Service.js
+│   ├── Feedback.js
+│   └── Assignment.js
+│
+├── controllers/
+│   ├── authController.js
+│   ├── adminController.js
+│   ├── technicianController.js
+│   ├── customerController.js
+│   ├── callController.js
+│   ├── complaintController.js
+│   ├── serviceController.js
+│   ├── feedbackController.js
+│   ├── assignmentController.js
+│   └── reportController.js
+│
+├── routes/
+│   ├── authRoutes.js
+│   ├── adminRoutes.js
+│   ├── technicianRoutes.js
+│   ├── customerRoutes.js
+│   ├── callRoutes.js
+│   ├── complaintRoutes.js
+│   ├── serviceRoutes.js
+│   ├── feedbackRoutes.js
+│   ├── assignmentRoutes.js
+│   └── reportRoutes.js
+│
+├── middleware/
+│   ├── authMiddleware.js
+│   └── roleMiddleware.js
+│
+├── server.js
+├── package.json
+└── .env
+
+
+
+
+frontend/
+│
+├── public/
+│   └── logo.png
+│
+├── src/
+│   │
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── Sidebar.jsx
+│   │   ├── Footer.jsx
+│   │   ├── ProtectedRoute.jsx
+│   │   └── RoleLayout.jsx
+│   │
+│   ├── pages/
+│   │   │
+│   │   ├── Auth/
+│   │   │   ├── Login.jsx
+│   │   │   └── Register.jsx
+│   │   │
+│   │   ├── Admin/
+│   │   │   ├── AdminDashboard.jsx
+│   │   │   ├── Technicians/
+│   │   │   │   ├── TechnicianList.jsx
+│   │   │   │   └── TechnicianForm.jsx
+│   │   │   │
+│   │   │   ├── Customers/
+│   │   │   │   ├── CustomerList.jsx
+│   │   │   │   └── CustomerForm.jsx
+│   │   │   │
+│   │   │   ├── Calls/
+│   │   │   │   ├── CallList.jsx
+│   │   │   │   ├── CallForm.jsx
+│   │   │   │   └── AssignCall.jsx
+│   │   │   │
+│   │   │   ├── Complaints/
+│   │   │   │   ├── ComplaintList.jsx
+│   │   │   │   └── ComplaintForm.jsx
+│   │   │   │
+│   │   │   ├── Services/
+│   │   │   │   ├── ServiceList.jsx
+│   │   │   │   └── ServiceForm.jsx
+│   │   │   │
+│   │   │   ├── Feedback/
+│   │   │   │   └── FeedbackList.jsx
+│   │   │   │
+│   │   │   └── Reports/
+│   │   │       └── Reports.jsx
+│   │   │
+│   │   ├── Technician/
+│   │   │   ├── TechnicianDashboard.jsx
+│   │   │   ├── AssignedCalls.jsx
+│   │   │   ├── CallDetails.jsx
+│   │   │   └── UpdateCallStatus.jsx
+│   │   │
+│   │   └── Customer/
+│   │       ├── CustomerDashboard.jsx
+│   │       ├── CreateCall.jsx
+│   │       ├── MyCalls.jsx
+│   │       ├── TrackCall.jsx
+│   │       ├── MyComplaints.jsx
+│   │       ├── ComplaintForm.jsx
+│   │       ├── AddFeedback.jsx
+│   │       └── ViewServices.jsx
+│   │
+│   ├── services/
+│   │   ├── authService.js
+│   │   ├── technicianService.js
+│   │   ├── customerService.js
+│   │   ├── callService.js
+│   │   ├── complaintService.js
+│   │   ├── serviceService.js
+│   │   ├── assignmentService.js
+│   │   └── feedbackService.js
+│   │
+│   ├── App.jsx
+│   ├── App.css
+│   ├── main.jsx
+│   └── index.css
+│
+├── package.json
+└── index.html
+
+
+
+sample data
+
+1. Admin Collection
+Collection Name: admins
+[
+
+
+[
+  {
+    "name": "System Admin",
+    "email": "admin@gmail.com",
+    "password": "$2b$10$exampleHashedPassword",
+    "phone": "9876543210",
+    "status": "Active"
+  },
+  {
+    "name": "Super Admin",
+    "email": "superadmin@gmail.com",
+    "password": "$2b$10$exampleHashedPassword",
+    "phone": "9876543211",
+    "status": "Active"
+  }
+]
+
+2. Technician Collection
+
+
+
+[
+  {
+    "name": "Rahul Patel",
+    "email": "rahul@gmail.com",
+    "password": "$2b$10$exampleHashedPassword",
+    "phone": "9876543212",
+    "specialization": "Hardware",
+    "experience": 3,
+    "status": "Active"
+  },
+  {
+    "name": "Amit Shah",
+    "email": "amit@gmail.com",
+    "password": "$2b$10$exampleHashedPassword",
+    "phone": "9876543213",
+    "specialization": "Software",
+    "experience": 2,
+    "status": "Active"
+  },
+  {
+    "name": "Karan Mehta",
+    "email": "karan@gmail.com",
+    "password": "$2b$10$exampleHashedPassword",
+    "phone": "9876543214",
+    "specialization": "Network",
+    "experience": 4,
+    "status": "Active"
+  }
+]
+
+3. Customer Collection
+
+[
+  {
+    "name": "Priya Shah",
+    "email": "priya@gmail.com",
+    "password": "$2b$10$exampleHashedPassword",
+    "phone": "9876501234",
+    "address": "Surendranagar",
+    "city": "Surendranagar",
+    "status": "Active"
+  },
+  {
+    "name": "Neha Patel",
+    "email": "neha@gmail.com",
+    "password": "$2b$10$exampleHashedPassword",
+    "phone": "9876501235",
+    "address": "Rajkot",
+    "city": "Rajkot",
+    "status": "Active"
+  },
+  {
+    "name": "Ravi Kumar",
+    "email": "ravi@gmail.com",
+    "password": "$2b$10$exampleHashedPassword",
+    "phone": "9876501236",
+    "address": "Ahmedabad",
+    "city": "Ahmedabad",
+    "status": "Active"
+  }
+]
+
+4. CallLog Collection
+
+[
+  {
+    "callId": "CALL001",
+    "customerEmail": "priya@gmail.com",
+    "customerName": "Priya Shah",
+    "phone": "9876501234",
+    "callType": "Incoming",
+    "subject": "Internet Not Working",
+    "description": "Internet connection problem",
+    "priority": "High",
+    "status": "Pending",
+    "callDate": "2026-12-28"
+  },
+  {
+    "callId": "CALL002",
+    "customerEmail": "neha@gmail.com",
+    "customerName": "Neha Patel",
+    "phone": "9876501235",
+    "callType": "Outgoing",
+    "subject": "Software Installation",
+    "description": "Need software installation support",
+    "priority": "Medium",
+    "status": "Completed",
+    "callDate": "2026-12-27"
+  },
+  {
+    "callId": "CALL003",
+    "customerEmail": "ravi@gmail.com",
+    "customerName": "Ravi Kumar",
+    "phone": "9876501236",
+    "callType": "Incoming",
+    "subject": "Computer Not Starting",
+    "description": "Computer power issue",
+    "priority": "High",
+    "status": "In Progress",
+    "callDate": "2026-12-26"
+  }
+]
+
+5. Complaint Collection
+
+[
+  {
+    "complaintId": "COMP001",
+    "customerEmail": "priya@gmail.com",
+    "customerName": "Priya Shah",
+    "title": "Internet Connection Problem",
+    "description": "Internet is not working properly",
+    "priority": "High",
+    "status": "Open",
+    "complaintDate": "2026-12-28"
+  },
+  {
+    "complaintId": "COMP002",
+    "customerEmail": "neha@gmail.com",
+    "customerName": "Neha Patel",
+    "title": "Software Error",
+    "description": "Software showing an unexpected error",
+    "priority": "Medium",
+    "status": "In Progress",
+    "complaintDate": "2026-12-27"
+  },
+  {
+    "complaintId": "COMP003",
+    "customerEmail": "ravi@gmail.com",
+    "customerName": "Ravi Kumar",
+    "title": "Service Delay",
+    "description": "Technician service is delayed",
+    "priority": "Low",
+    "status": "Resolved",
+    "complaintDate": "2026-12-26"
+  }
+]
+
+
+6. Service Collection
+
+[
+  {
+    "serviceId": "SER001",
+    "serviceName": "Hardware Repair",
+    "description": "Computer and laptop hardware repair",
+    "price": 500,
+    "duration": "2 Hours",
+    "status": "Active"
+  },
+  {
+    "serviceId": "SER002",
+    "serviceName": "Software Installation",
+    "description": "Software installation and configuration",
+    "price": 300,
+    "duration": "1 Hour",
+    "status": "Active"
+  },
+  {
+    "serviceId": "SER003",
+    "serviceName": "Network Support",
+    "description": "Internet and network troubleshooting",
+    "price": 400,
+    "duration": "2 Hours",
+    "status": "Active"
+  },
+  {
+    "serviceId": "SER004",
+    "serviceName": "Computer Maintenance",
+    "description": "Regular computer maintenance service",
+    "price": 600,
+    "duration": "3 Hours",
+    "status": "Active"
+  }
+]
+
+7. Feedback Collection
+
+[
+  {
+    "feedbackId": "FDB001",
+    "customerEmail": "priya@gmail.com",
+    "customerName": "Priya Shah",
+    "technicianEmail": "rahul@gmail.com",
+    "rating": 5,
+    "comment": "Excellent service and quick response",
+    "feedbackDate": "2026-12-28"
+  },
+  {
+    "feedbackId": "FDB002",
+    "customerEmail": "neha@gmail.com",
+    "customerName": "Neha Patel",
+    "technicianEmail": "amit@gmail.com",
+    "rating": 4,
+    "comment": "Good technical support",
+    "feedbackDate": "2026-12-27"
+  },
+  {
+    "feedbackId": "FDB003",
+    "customerEmail": "ravi@gmail.com",
+    "customerName": "Ravi Kumar",
+    "technicianEmail": "karan@gmail.com",
+    "rating": 3,
+    "comment": "Service was satisfactory",
+    "feedbackDate": "2026-12-26"
+  }
+]
+
+8. Assignment Collection
+
+
+
+[
+  {
+    "assignmentId": "ASN001",
+    "callId": "CALL001",
+    "customerEmail": "priya@gmail.com",
+    "technicianEmail": "rahul@gmail.com",
+    "serviceId": "SER003",
+    "assignedDate": "2026-12-28",
+    "status": "Assigned"
+  },
+  {
+    "assignmentId": "ASN002",
+    "callId": "CALL002",
+    "customerEmail": "neha@gmail.com",
+    "technicianEmail": "amit@gmail.com",
+    "serviceId": "SER002",
+    "assignedDate": "2026-12-27",
+    "status": "Completed"
+  },
+  {
+    "assignmentId": "ASN003",
+    "callId": "CALL003",
+    "customerEmail": "ravi@gmail.com",
+    "technicianEmail": "karan@gmail.com",
+    "serviceId": "SER001",
+    "assignedDate": "2026-12-26",
+    "status": "In Progress"
+  }
+]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
